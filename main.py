@@ -1,7 +1,5 @@
-import tkinter
+from juego import main
 
-ventana = tkinter.Tk()
-ventana.title("test TB")
-ventana.geometry("500x500")
 
-ventana.mainloop()
+if __name__ == "__main__":
+    main()

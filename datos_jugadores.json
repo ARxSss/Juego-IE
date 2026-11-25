@@ -1,0 +1,17 @@
+{
+  "jugador_actual": "Jugador 1",
+  "jugadores": {
+    "Jugador 1": {
+      "nombre": "Jugador 1",
+      "capital_actual": 50000.0,
+      "max_capital": 50000.0,
+      "aciertos_totales": 0,
+      "mejor_racha_aciertos": 0,
+      "ejercicios_respondidos": 0,
+      "nivel_desbloqueado": 1,
+      "niveles_completados": [],
+      "partidas_jugadas": 0,
+      "ultima_sesion": "2026-11-22 01:01"
+    }
+  }
+}

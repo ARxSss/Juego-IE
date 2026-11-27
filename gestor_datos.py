@@ -2,6 +2,8 @@ import json
 import os
 from datetime import datetime
 
+from datos_teoria import PUESTOS_CARRERA
+
 ARCHIVO_DATOS = os.path.join(
     os.path.dirname(os.path.abspath(__file__)), "datos_jugadores.json"
 )
@@ -10,7 +12,7 @@ TOTAL_NIVELES = 6
 
 
 class GestorDatos:
-    """Gestiona perfiles de jugadores, progreso por niveles y tablas de récords."""
+    """Gestiona perfiles de jugadores, tutorial obligatorio, progreso por pisos y tablas de récords."""
 
     def __init__(self, ruta_archivo=ARCHIVO_DATOS):
         self.ruta_archivo = ruta_archivo
@@ -32,7 +34,6 @@ class GestorDatos:
                     cargado = json.load(f)
                 if isinstance(cargado, dict) and "jugadores" in cargado:
                     self.datos = cargado
-                    # Asegurar compatibilidad de campos
                     for nombre, perfil in self.datos["jugadores"].items():
                         self._normalizar_perfil(perfil, nombre)
             except (json.JSONDecodeError, OSError):
@@ -48,6 +49,7 @@ class GestorDatos:
         perfil.setdefault("nivel_desbloqueado", 1)
         perfil.setdefault("niveles_completados", [])
         perfil.setdefault("partidas_jugadas", 0)
+        perfil.setdefault("tutorial_completado", False)
         perfil.setdefault("ultima_sesion", datetime.now().strftime("%Y-%m-%d %H:%M"))
 
     def guardar(self):
@@ -74,6 +76,7 @@ class GestorDatos:
             "nivel_desbloqueado": 1,
             "niveles_completados": [],
             "partidas_jugadas": 0,
+            "tutorial_completado": False,
             "ultima_sesion": datetime.now().strftime("%Y-%m-%d %H:%M"),
         }
         self.datos["jugador_actual"] = nombre
@@ -110,32 +113,44 @@ class GestorDatos:
         self._normalizar_perfil(perfil, nombre)
         return perfil
 
-    def registrar_respuesta(self, correcta, nuevo_capital, aciertos_sesion=0):
+    def obtener_puesto_actual(self, perfil=None):
+        if perfil is None:
+            perfil = self.obtener_jugador_actual()
+        completados = len(perfil.get("niveles_completados", []))
+        idx = min(completados, len(PUESTOS_CARRERA) - 1)
+        return PUESTOS_CARRERA[idx]
+
+    def completar_tutorial(self):
         perfil = self.obtener_jugador_actual()
-        perfil["ejercicios_respondidos"] += 1
-        if correcta:
-            perfil["aciertos_totales"] += 1
-        if aciertos_sesion > perfil["mejor_racha_aciertos"]:
-            perfil["mejor_racha_aciertos"] = aciertos_sesion
-        perfil["capital_actual"] = round(max(0.0, nuevo_capital), 2)
-        if perfil["capital_actual"] > perfil["max_capital"]:
-            perfil["max_capital"] = perfil["capital_actual"]
+        perfil["tutorial_completado"] = True
         perfil["ultima_sesion"] = datetime.now().strftime("%Y-%m-%d %H:%M")
         self.guardar()
 
-    def completar_nivel(self, nivel_id, capital_final, aciertos_nivel):
+    def finalizar_intento_nivel(
+        self, nivel_id, capital_final, aciertos_nivel, respondidas_nivel, completado
+    ):
+        """
+        Guarda el resultado de un intento SOLO cuando el jugador termina el piso
+        (ya sea completando las 5 rondas o perdiendo por 3 errores / bancarrota).
+        Si el jugador abandona a mitad, este método no se invoca y el capital previo queda intacto.
+        """
         perfil = self.obtener_jugador_actual()
+        perfil["ejercicios_respondidos"] += respondidas_nivel
+        perfil["aciertos_totales"] += aciertos_nivel
+        perfil["partidas_jugadas"] += 1
         perfil["capital_actual"] = round(max(0.0, capital_final), 2)
         if perfil["capital_actual"] > perfil["max_capital"]:
             perfil["max_capital"] = perfil["capital_actual"]
-        if nivel_id not in perfil["niveles_completados"]:
-            perfil["niveles_completados"].append(nivel_id)
-            perfil["niveles_completados"].sort()
-        if nivel_id >= perfil["nivel_desbloqueado"] and nivel_id < TOTAL_NIVELES:
-            perfil["nivel_desbloqueado"] = nivel_id + 1
-        perfil["partidas_jugadas"] += 1
         if aciertos_nivel > perfil["mejor_racha_aciertos"]:
             perfil["mejor_racha_aciertos"] = aciertos_nivel
+
+        if completado:
+            if nivel_id not in perfil["niveles_completados"]:
+                perfil["niveles_completados"].append(nivel_id)
+                perfil["niveles_completados"].sort()
+            if nivel_id >= perfil["nivel_desbloqueado"] and nivel_id < TOTAL_NIVELES:
+                perfil["nivel_desbloqueado"] = nivel_id + 1
+
         perfil["ultima_sesion"] = datetime.now().strftime("%Y-%m-%d %H:%M")
         self.guardar()
 
@@ -147,7 +162,7 @@ class GestorDatos:
         self.guardar()
 
     def reiniciar_campana_jugador(self):
-        """Reinicia capital actual y progreso de niveles, conservando los récords históricos."""
+        """Reinicia capital actual y ascenso de pisos, conservando tutorial y récords históricos."""
         perfil = self.obtener_jugador_actual()
         perfil["capital_actual"] = CAPITAL_INICIAL
         perfil["nivel_desbloqueado"] = 1

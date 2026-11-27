@@ -1,65 +1,99 @@
 """
-Catálogo de niveles, temas, conceptos clave y fórmulas de Ingeniería Económica
-basado en los contenidos de la Unidad Curricular (UNIMAR - Código INE0904341).
+Catálogo de pisos (niveles), temas, puestos corporativos, salarios, tutorial,
+conceptos clave y fórmulas de Ingeniería Económica (UNIMAR - Código INE0904341).
 """
+
+PUESTOS_CARRERA = [
+    "Empleado Novato",
+    "Analista Junior",
+    "Analista Financiero",
+    "Consultor de Costos",
+    "Evaluador Senior",
+    "Director de Inversiones",
+    "👑 Jefe de la Empresa (CEO)",
+]
 
 NIVELES_CONFIG = [
     {
         "id": 1,
+        "piso": 1,
         "tema": "Tema II (Parte 1)",
         "titulo": "Valor del Dinero en el Tiempo e Interés",
         "subtitulo": "Dinero, capital, interés simple y compuesto, equivalencia y flujos de efectivo.",
-        "color": "#89B4FA",
+        "puesto_requerido": "Empleado Novato",
+        "puesto_ascenso": "Analista Junior",
+        "salario_ronda": 4000.0,
+        "color": "#0F294A",
         "icono": "💰",
         "tmar_base": 0.08,
         "tasas_posibles": [0.06, 0.08, 0.10, 0.12],
     },
     {
         "id": 2,
+        "piso": 2,
         "tema": "Tema II (Parte 2)",
         "titulo": "Factores de Equivalencia y Anualidades",
         "subtitulo": "Factores F/P, P/F, F/A, P/A, A/F, A/P y rentas vencidas, anticipadas y diferidas.",
-        "color": "#94E2D5",
+        "puesto_requerido": "Analista Junior",
+        "puesto_ascenso": "Analista Financiero",
+        "salario_ronda": 6000.0,
+        "color": "#163A63",
         "icono": "📐",
         "tmar_base": 0.10,
         "tasas_posibles": [0.06, 0.08, 0.10, 0.12, 0.15],
     },
     {
         "id": 3,
+        "piso": 3,
         "tema": "Temas III y IV",
         "titulo": "Capital, Tasas Efectivas, Costos y Utilidad",
         "subtitulo": "TMAR, tasas nominal/efectiva/continua, costos fijos/variables y punto de equilibrio.",
-        "color": "#F9E2AF",
+        "puesto_requerido": "Analista Financiero",
+        "puesto_ascenso": "Consultor de Costos",
+        "salario_ronda": 8500.0,
+        "color": "#1D4ED8",
         "icono": "🏭",
         "tmar_base": 0.12,
         "tasas_posibles": [0.08, 0.10, 0.12, 0.15],
     },
     {
         "id": 4,
+        "piso": 4,
         "tema": "Tema V (Parte 1)",
         "titulo": "Evaluación de Proyectos: VPN, VFN y VA",
         "subtitulo": "Valor Presente Neto, Valor Futuro Neto, Valor Anual y Recuperación de Capital.",
-        "color": "#A6E3A1",
+        "puesto_requerido": "Consultor de Costos",
+        "puesto_ascenso": "Evaluador Senior",
+        "salario_ronda": 11500.0,
+        "color": "#1E40AF",
         "icono": "📊",
         "tmar_base": 0.12,
         "tasas_posibles": [0.10, 0.12, 0.15, 0.20],
     },
     {
         "id": 5,
+        "piso": 5,
         "tema": "Tema V (Parte 2)",
         "titulo": "Rentabilidad y Liquidez: TIR, TER y PRI",
         "subtitulo": "Tasa Interna de Rendimiento, Tasa Externa (TIRM) y Periodo de Recuperación.",
-        "color": "#CBA6F7",
+        "puesto_requerido": "Evaluador Senior",
+        "puesto_ascenso": "Director de Inversiones",
+        "salario_ronda": 15000.0,
+        "color": "#153E75",
         "icono": "📈",
         "tmar_base": 0.15,
         "tasas_posibles": [0.10, 0.12, 0.15, 0.18],
     },
     {
         "id": 6,
+        "piso": 6,
         "tema": "Tema VI",
         "titulo": "Selección de Alternativas y Excel en IE",
         "subtitulo": "Vidas iguales y diferentes, análisis incremental, MCM y funciones financieras de Excel.",
-        "color": "#FAB387",
+        "puesto_requerido": "Director de Inversiones",
+        "puesto_ascenso": "👑 Jefe de la Empresa (CEO)",
+        "salario_ronda": 20000.0,
+        "color": "#0B2545",
         "icono": "🏆",
         "tmar_base": 0.12,
         "tasas_posibles": [0.10, 0.12, 0.15],
@@ -67,13 +101,118 @@ NIVELES_CONFIG = [
 ]
 
 
+PASOS_TUTORIAL = [
+    {
+        "numero": 1,
+        "icono": "🏢",
+        "titulo": "Bienvenido a TechCorp Empire: Tu Carrera en la Firma",
+        "subtitulo": "Historia y objetivo principal del juego",
+        "cuerpo": (
+            "Acabas de ser contratado como Empleado Novato en TechCorp Empire, una prestigiosa "
+            "firma de economistas e ingenieros financieros.\n\n"
+            "El edificio corporativo de la empresa tiene 6 pisos, y cada piso corresponde a un "
+            "tema clave de Ingeniería Económica. Para demostrar tu valía deberás resolver los "
+            "desafíos de cada departamento, empezar desde la planta baja y escalar piso por piso "
+            "hasta llegar a la cima.\n\n"
+            "Cuando completes los 6 pisos del edificio habrás demostrado dominio total de la firma "
+            "y te convertirás en el Jefe de la Empresa (CEO)."
+        ),
+        "destacado_titulo": "🎯 TU RUTA DE ASCENSO CORPORATIVO",
+        "destacado_texto": (
+            "Piso 1 (Empleado Novato → Analista Junior)  •  Piso 2 (Analista Financiero)  •  "
+            "Piso 3 (Consultor de Costos)  •  Piso 4 (Evaluador Senior)  •  "
+            "Piso 5 (Director de Inversiones)  •  Piso 6 (👑 Jefe de la Empresa - CEO)"
+        ),
+    },
+    {
+        "numero": 2,
+        "icono": "💵",
+        "titulo": "Pisos, Rondas, Ascensos y Aumentos de Salario",
+        "subtitulo": "Cómo progresas y cómo crecen tus ingresos en cada piso",
+        "cuerpo": (
+            "Cada piso del edificio consiste en un turno de 5 rondas mezcladas. Al superar las 5 "
+            "rondas de un piso, recibes un ascenso oficial de puesto y desbloqueas el siguiente "
+            "piso (tema) del edificio.\n\n"
+            "Por cada ronda que aciertas dentro de un piso, la firma te paga tu salario por ronda "
+            "además de capitalizar el dinero que ya tienes invertido. Y lo mejor: cada vez que subes "
+            "de piso, obtienes un aumento importante de salario para las rondas del nuevo departamento."
+        ),
+        "destacado_titulo": "💼 ESCALA DE SALARIO POR RONDA ACERTADA",
+        "destacado_texto": (
+            "Piso 1: +$4,000/ronda   |   Piso 2: +$6,000/ronda   |   Piso 3: +$8,500/ronda\n"
+            "Piso 4: +$11,500/ronda   |   Piso 5: +$15,000/ronda   |   Piso 6: +$20,000/ronda"
+        ),
+    },
+    {
+        "numero": 3,
+        "icono": "📈",
+        "titulo": "Capital Compuesto, 3 Intentos y Regla de Protección",
+        "subtitulo": "Cómo funciona tu dinero en la barra superior y cuándo cambia",
+        "cuerpo": (
+            "Durante cada piso verás la barra superior ordenada en tres zonas:\n"
+            "• Izquierda: Tu Capital actual, tu Salario por ronda y la TMAR vigente.\n"
+            "• Centro: El Piso donde trabajas y la Ronda actual (1 a 5).\n"
+            "• Derecha: Tus 3 Intentos disponibles (❤️❤️❤️) y tus herramientas.\n\n"
+            "Cada acierto suma tu Salario del piso más el Interés Compuesto generado sobre tu capital "
+            "a la TMAR. Cada error resta 1 intento y produce una pérdida compuesta; si cometes 3 "
+            "errores o tu capital cae a $0.00 pierdes el piso."
+        ),
+        "destacado_titulo": "🛡️ REGLA DE PROTECCIÓN DEL CAPITAL",
+        "destacado_texto": (
+            "Tu capital oficial guardado SOLO cambia cuando TERMINAS el intento completo del piso "
+            "(ya sea ganando las 5 rondas o perdiendo por 3 errores / bancarrota).\n"
+            "Si decides salir al menú a mitad de un piso sin terminarlo, tu capital previo permanece intacto."
+        ),
+    },
+    {
+        "numero": 4,
+        "icono": "📚",
+        "titulo": "Dónde Encontrar la Teoría, Fórmulas y Calculadora",
+        "subtitulo": "Tus herramientas oficiales dentro de la firma",
+        "cuerpo": (
+            "Antes de entrar a un piso puedes estudiar todo el contenido en el botón TEORÍA del "
+            "menú principal. Allí encontrarás cuadros organizados y filtrables por cada piso con "
+            "los conceptos clave, las fórmulas resaltadas en azul claro y las reglas de decisión.\n\n"
+            "Además, mientras estás resolviendo un ejercicio en cualquier piso, cuentas con dos "
+            "ayudas directas para no calcular a ciegas:"
+        ),
+        "destacado_titulo": "🧰 HERRAMIENTAS EN PANTALLA DURANTE LAS RONDAS",
+        "destacado_texto": (
+            "1. Botón '💡 Ver Fórmula': aparece en los ejercicios de cálculo para recordarte la ecuación exacta.\n"
+            "2. Botón '🧮 Calculadora' (arriba a la derecha): evalúa expresiones (potencias, ln, exp) "
+            "y calcula al instante los 6 factores de interés (F/P, P/F, F/A, P/A, A/F, A/P) para cualquier i% y N."
+        ),
+    },
+    {
+        "numero": 5,
+        "icono": "🎯",
+        "titulo": "Tips Clave para Dominar las 5 Rondas Mezcladas",
+        "subtitulo": "Consejos prácticos antes de comenzar en el Piso 1",
+        "cuerpo": (
+            "Cada piso mezcla 4 formatos distintos de preguntas para que el reto sea real:\n"
+            "• Cálculo Numérico: lee bien si piden '$', '%' o 'años'. Usa punto decimal (ej: 14886.40) "
+            "y respeta el signo negativo si el VPN o flujo es pérdida. Hay tolerancia por redondeo de tablas.\n"
+            "• Selección Única: elige la única respuesta correcta y verifica.\n"
+            "• Selección Múltiple: debes marcar TODAS las casillas correctas; si falta una o sobra una, cuenta como error.\n"
+            "• Verdadero o Falso: presta atención a detalles clave (interés simple vs. compuesto, anticipada vs. vencida)."
+        ),
+        "destacado_titulo": "🚀 ¡LISTO PARA TU PRIMER DÍA!",
+        "destacado_texto": (
+            "También puedes usar '🔄 Cambiar de Jugador' en el menú principal para competir con tus "
+            "compañeros en las tablas de Mejores Aciertos y Máximo Capital Adquirido.\n"
+            "Presiona el botón verde de abajo para completar el tutorial y entrar al edificio."
+        ),
+    },
+]
+
+
 TARJETAS_TEORIA = [
     # --- TEMA II (PARTE 1): VDT E INTERÉS ---
     {
-        "categoria": "Tema II: VDT e Interés",
+        "categoria": "Piso 1 • Tema II: VDT e Interés",
         "nivel_id": 1,
         "titulo": "El Dinero y su Transformación en Capital",
-        "color": "#89B4FA",
+        "color": "#0F294A",
         "concepto": (
             "El dinero es una unidad de valor dinámico que cumple tres funciones: "
             "medio de cambio (elimina el trueque), unidad de cuenta (mide precios y riqueza) "
@@ -85,10 +224,10 @@ TARJETAS_TEORIA = [
         "regla": "Un dólar hoy vale más que un dólar futuro por el interés o utilidad que puede generar (VDT).",
     },
     {
-        "categoria": "Tema II: VDT e Interés",
+        "categoria": "Piso 1 • Tema II: VDT e Interés",
         "nivel_id": 1,
         "titulo": "Interés Pagado vs. Interés Ganado",
-        "color": "#89B4FA",
+        "color": "#0F294A",
         "concepto": (
             "El interés es el costo de tener dinero disponible para su uso.\n"
             "• Interés pagado: cuando se pide prestado y se devuelve una cantidad mayor.\n"
@@ -100,10 +239,10 @@ TARJETAS_TEORIA = [
         "regla": "Desde el inversionista, i(%) se denomina Tasa de Rendimiento (TR) o RSI.",
     },
     {
-        "categoria": "Tema II: VDT e Interés",
+        "categoria": "Piso 1 • Tema II: VDT e Interés",
         "nivel_id": 1,
         "titulo": "Interés Simple vs. Interés Compuesto",
-        "color": "#89B4FA",
+        "color": "#0F294A",
         "concepto": (
             "• Interés Simple: el interés se calcula solo sobre el capital inicial P en cada periodo; "
             "los intereses generados no producen nuevos intereses.\n"
@@ -114,10 +253,10 @@ TARJETAS_TEORIA = [
         "regla": "Despejes en compuesto:  i = (F / P)^(1/N) − 1   |   N = ln(F / P) / ln(1 + i)",
     },
     {
-        "categoria": "Tema II: VDT e Interés",
+        "categoria": "Piso 1 • Tema II: VDT e Interés",
         "nivel_id": 1,
         "titulo": "Equivalencia y Diagrama de Flujo de Efectivo",
-        "color": "#89B4FA",
+        "color": "#0F294A",
         "concepto": (
             "Equivalencia económica significa que distintos planes de pago pueden tener el mismo valor "
             "en el tiempo bajo una tasa de interés i.\n"
@@ -131,10 +270,10 @@ TARJETAS_TEORIA = [
     },
     # --- TEMA II (PARTE 2): FACTORES Y ANUALIDADES ---
     {
-        "categoria": "Tema II: Factores y Anualidades",
+        "categoria": "Piso 2 • Tema II: Factores y Anualidades",
         "nivel_id": 2,
         "titulo": "Factores de Pago Único (F/P y P/F)",
-        "color": "#94E2D5",
+        "color": "#163A63",
         "concepto": (
             "Convierten una cantidad única entre el presente (P) y el futuro (F):\n"
             "• (F/P, i, N): Factor de cantidad compuesta (proceso de capitalización). Halla F dado P.\n"
@@ -144,10 +283,10 @@ TARJETAS_TEORIA = [
         "regla": "Capitalizar lleva el dinero hacia el futuro (multiplica); descontar lo trae al presente (divide).",
     },
     {
-        "categoria": "Tema II: Factores y Anualidades",
+        "categoria": "Piso 2 • Tema II: Factores y Anualidades",
         "nivel_id": 2,
         "titulo": "Factores de Serie Uniforme: F/A y P/A",
-        "color": "#94E2D5",
+        "color": "#163A63",
         "concepto": (
             "Aplican a una anualidad o serie uniforme de pagos iguales A al final de cada periodo:\n"
             "• (F/A, i, N): Cantidad compuesta de serie uniforme (halla F dado A).\n"
@@ -157,10 +296,10 @@ TARJETAS_TEORIA = [
         "regla": "P siempre queda ubicado un periodo ANTES del primer pago A; F coincide con el último pago A.",
     },
     {
-        "categoria": "Tema II: Factores y Anualidades",
+        "categoria": "Piso 2 • Tema II: Factores y Anualidades",
         "nivel_id": 2,
         "titulo": "Factores Inversos: A/F y A/P",
-        "color": "#94E2D5",
+        "color": "#163A63",
         "concepto": (
             "Permiten calcular la cuota uniforme A a partir de un valor futuro F o presente P:\n"
             "• (A/F, i, N): Factor de fondo de amortización (cuota periódica para acumular F).\n"
@@ -170,10 +309,10 @@ TARJETAS_TEORIA = [
         "regla": "Notar la identidad fundamental:  (A/P, i, N) = (A/F, i, N) + i.",
     },
     {
-        "categoria": "Tema II: Factores y Anualidades",
+        "categoria": "Piso 2 • Tema II: Factores y Anualidades",
         "nivel_id": 2,
         "titulo": "Clasificación de Rentas o Anualidades",
-        "color": "#94E2D5",
+        "color": "#163A63",
         "concepto": (
             "Características: Uniformidad (A igual), Periodicidad (intervalos constantes), Finitud (N pagos) y Tasa constante (i).\n"
             "• Vencida (Ordinaria): pagos al FINAL de cada periodo (préstamos, bonos).\n"
@@ -186,10 +325,10 @@ TARJETAS_TEORIA = [
     },
     # --- TEMAS III Y IV: CAPITAL, TASAS Y COSTOS ---
     {
-        "categoria": "Temas III y IV: Capital y Costos",
+        "categoria": "Piso 3 • Temas III y IV: Capital y Costos",
         "nivel_id": 3,
         "titulo": "Costo de Capital, Costo de Oportunidad y TMAR",
-        "color": "#F9E2AF",
+        "color": "#1D4ED8",
         "concepto": (
             "• Costo del Capital: costo ponderado de financiar proyectos (deuda y capital propio).\n"
             "• Costo de Oportunidad: beneficio dejado de percibir al descartar la mejor alternativa siguiente.\n"
@@ -200,10 +339,10 @@ TARJETAS_TEORIA = [
         "regla": "Si un proyecto rinde igual a la inflación, el capital solo mantiene su poder adquisitivo, no crece.",
     },
     {
-        "categoria": "Temas III y IV: Capital y Costos",
+        "categoria": "Piso 3 • Temas III y IV: Capital y Costos",
         "nivel_id": 3,
         "titulo": "Tasas Nominales, Efectivas y Capitalización Continua",
-        "color": "#F9E2AF",
+        "color": "#1D4ED8",
         "concepto": (
             "• Tasa nominal (r): tasa anual expresada sin considerar la capitalización dentro del año (ej. 12% anual capitalizable mensualmente).\n"
             "• Frecuencia de capitalización (m): número de periodos de capitalización por año (m=12 mensual, m=4 trimestral, m=2 semestral).\n"
@@ -214,10 +353,10 @@ TARJETAS_TEORIA = [
         "regla": "Cuando los periodos de pago y capitalización no coinciden, se debe hallar la tasa efectiva por periodo de pago.",
     },
     {
-        "categoria": "Temas III y IV: Capital y Costos",
+        "categoria": "Piso 3 • Temas III y IV: Capital y Costos",
         "nivel_id": 3,
         "titulo": "Costos Fijos, Variables, Punto de Equilibrio y Margen",
-        "color": "#F9E2AF",
+        "color": "#1D4ED8",
         "concepto": (
             "• Costos Fijos (CF): independientes del volumen producido (alquiler, nómina fija).\n"
             "• Costos Variables (CV_u): varían proporcionalmente con las unidades producidas Q.\n"
@@ -229,10 +368,10 @@ TARJETAS_TEORIA = [
     },
     # --- TEMA V (PARTE 1): VPN, VFN Y VA ---
     {
-        "categoria": "Tema V: Evaluación de Proyectos",
+        "categoria": "Piso 4 • Tema V: Evaluación de Proyectos",
         "nivel_id": 4,
         "titulo": "Valor Presente Neto (VPN / VP)",
-        "color": "#A6E3A1",
+        "color": "#1E40AF",
         "concepto": (
             "Descuenta todos los flujos de efectivo netos (entradas y salidas) al momento presente (t = 0) "
             "utilizando la TMAR. Compara el VP de las entradas contra el VP de las salidas."
@@ -241,10 +380,10 @@ TARJETAS_TEORIA = [
         "regla": "VPN > 0 → Aceptar  |  VPN = 0 → Indiferente (rinde exacto la TMAR)  |  VPN < 0 → Rechazar.",
     },
     {
-        "categoria": "Tema V: Evaluación de Proyectos",
+        "categoria": "Piso 4 • Tema V: Evaluación de Proyectos",
         "nivel_id": 4,
         "titulo": "Valor Futuro Neto (VFN / VF)",
-        "color": "#A6E3A1",
+        "color": "#1E40AF",
         "concepto": (
             "Lleva todos los flujos de entrada y salida al final del horizonte de planeación (t = N) "
             "a la TMAR. Es ideal para decidir si vender o conservar un activo y en proyectos que "
@@ -254,10 +393,10 @@ TARJETAS_TEORIA = [
         "regla": "VFN ≥ 0 → Aceptar (se alcanza o supera la TMAR). Siempre produce la misma decisión que el VPN.",
     },
     {
-        "categoria": "Tema V: Evaluación de Proyectos",
+        "categoria": "Piso 4 • Tema V: Evaluación de Proyectos",
         "nivel_id": 4,
         "titulo": "Valor Anual (VA) y Recuperación de Capital (RC)",
-        "color": "#A6E3A1",
+        "color": "#1E40AF",
         "concepto": (
             "Convierte todos los flujos de un proyecto en una serie anual uniforme equivalente a la TMAR.\n"
             "La Recuperación de Capital (RC) es el costo anual equivalente del capital invertido "
@@ -268,10 +407,10 @@ TARJETAS_TEORIA = [
     },
     # --- TEMA V (PARTE 2): TIR, TER Y PRI ---
     {
-        "categoria": "Tema V: Rentabilidad y Liquidez",
+        "categoria": "Piso 5 • Tema V: Rentabilidad y Liquidez",
         "nivel_id": 5,
         "titulo": "Tasa Interna de Rendimiento (TIR)",
-        "color": "#CBA6F7",
+        "color": "#153E75",
         "concepto": (
             "Es la tasa de interés de equilibrio i* que iguala a cero el VPN, el VFN y el VA del proyecto.\n"
             "Representa el interés ganado sobre el saldo no recuperado del proyecto de inversión, "
@@ -281,10 +420,10 @@ TARJETAS_TEORIA = [
         "regla": "TIR ≥ TMAR → Aceptar el proyecto  |  TIR < TMAR → Rechazar.",
     },
     {
-        "categoria": "Tema V: Rentabilidad y Liquidez",
+        "categoria": "Piso 5 • Tema V: Rentabilidad y Liquidez",
         "nivel_id": 5,
         "titulo": "Tasa Externa de Rendimiento (TER o TIRM)",
-        "color": "#CBA6F7",
+        "color": "#153E75",
         "concepto": (
             "Resuelve dos deficiencias de la TIR: la suposición poco realista de reinvertir flujos "
             "intermedios a la propia TIR y la posibilidad de múltiples tasas internas.\n"
@@ -294,10 +433,10 @@ TARJETAS_TEORIA = [
         "regla": "TER ≥ TMAR → Aceptar. Generalmente es más conservadora y realista que la TIR.",
     },
     {
-        "categoria": "Tema V: Rentabilidad y Liquidez",
+        "categoria": "Piso 5 • Tema V: Rentabilidad y Liquidez",
         "nivel_id": 5,
         "titulo": "Periodo de Recuperación de la Inversión (PRI)",
-        "color": "#CBA6F7",
+        "color": "#153E75",
         "concepto": (
             "Tiempo estimado n_p (en años) para que los flujos netos recuperen la inversión inicial P.\n"
             "• PRI Simple (i = 0%): NO considera el valor del dinero en el tiempo; mide liquidez/rapidez.\n"
@@ -308,10 +447,10 @@ TARJETAS_TEORIA = [
     },
     # --- TEMA VI: SELECCIÓN DE ALTERNATIVAS Y EXCEL ---
     {
-        "categoria": "Tema VI: Alternativas y Excel",
+        "categoria": "Piso 6 • Tema VI: Alternativas y Excel",
         "nivel_id": 6,
         "titulo": "Tipos de Alternativas de Inversión",
-        "color": "#FAB387",
+        "color": "#0B2545",
         "concepto": (
             "Al evaluar una canasta de proyectos A y B:\n"
             "• Independientes: ejecutar A no afecta a B → VAN(A y B) = VAN_A + VAN_B.\n"
@@ -323,10 +462,10 @@ TARJETAS_TEORIA = [
         "regla": "Si ninguna alternativa mutuamente excluyente es rentable (VPN < 0), se elige 'No hacer nada'.",
     },
     {
-        "categoria": "Tema VI: Alternativas y Excel",
+        "categoria": "Piso 6 • Tema VI: Alternativas y Excel",
         "nivel_id": 6,
         "titulo": "Mutuamente Excluyentes: Vidas Iguales vs. Diferentes",
-        "color": "#FAB387",
+        "color": "#0B2545",
         "concepto": (
             "• Vidas útiles IGUALES: elegir mayor VPN y verificar con Análisis Incremental "
             "(VPN_(B−A) > 0 o TIR_(B−A) ≥ TMAR por interpolación lineal).\n"
@@ -338,10 +477,10 @@ TARJETAS_TEORIA = [
         "regla": "Suposiciones MCM: 1) Servicio necesario por MCM años, 2) Repetición exacta, 3) Mismos flujos.",
     },
     {
-        "categoria": "Tema VI: Alternativas y Excel",
+        "categoria": "Piso 6 • Tema VI: Alternativas y Excel",
         "nivel_id": 6,
         "titulo": "Fórmulas de Excel para Ingeniería Económica",
-        "color": "#FAB387",
+        "color": "#0B2545",
         "concepto": (
             "Excel usa el criterio de doble perspectiva (egresos negativos, ingresos positivos):\n"
             "• =VA(tasa, nper, pago, vf, tipo) → Valor Presente (VP).\n"

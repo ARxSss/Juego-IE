@@ -3,6 +3,21 @@
   "jugadores": {
     "Jugador 1": {
       "nombre": "Jugador 1",
+      "capital_actual": 43875.72,
+      "max_capital": 89146.8,
+      "aciertos_totales": 6,
+      "mejor_racha_aciertos": 4,
+      "ejercicios_respondidos": 12,
+      "nivel_desbloqueado": 2,
+      "niveles_completados": [
+        1
+      ],
+      "partidas_jugadas": 1,
+      "ultima_sesion": "2026-11-27 01:02",
+      "tutorial_completado": true
+    },
+    "asa": {
+      "nombre": "asa",
       "capital_actual": 50000.0,
       "max_capital": 50000.0,
       "aciertos_totales": 0,
@@ -11,7 +26,8 @@
       "nivel_desbloqueado": 1,
       "niveles_completados": [],
       "partidas_jugadas": 0,
-      "ultima_sesion": "2026-11-22 01:01"
+      "ultima_sesion": "2026-11-27 01:02",
+      "tutorial_completado": false
     }
   }
 }
